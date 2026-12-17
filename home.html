@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downstar Inc. — Homepage concept</title>
+<meta name="claude:search" content="Homepage concept for an automotive dress-up hardware store. Shows a reorganized mega menu, a vehicle fitment finder, shop-by-engine tiles, finish swatches, product carousels and brand story in black, charcoal and grey. A responsive e-commerce website mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--k:#000;--ch:#2B3030;--tx:#4F4F4F;--ln:#EAEAEA;--mid:#CCCCCC;--wh:#fff;--soft:#F5F5F5;--hd:"Archivo Narrow",Arial Narrow,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tx);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);color:var(--k);margin:0;line-height:1.05;letter-spacing:.01em}
+h2{font-size:clamp(28px,4vw,40px);text-transform:uppercase}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;font:600 15px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--k);background:var(--k);color:#fff;cursor:pointer}
+.btn.o{background:transparent;color:var(--k)}.btn.w2{background:#fff;color:var(--k);border-color:#fff}.btn.ow{background:transparent;color:#fff;border-color:#fff}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:10px 16px;margin-bottom:22px;flex-wrap:wrap}.sh a{white-space:nowrap;font:600 14px var(--hd);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--k);color:var(--k)}
+sec,section{display:block}
+:focus-visible{outline:3px solid #2B3030;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 NOTICE BAR -->
+<style>
+.nb{background:var(--k);color:#fff;font-size:13px;line-height:1.4;text-align:center;padding:9px 44px;position:relative;min-height:38px}
+.nb p{margin:0;transition:opacity .4s}.nb b{font-weight:600}
+.nb button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:18px;width:36px;height:36px;cursor:pointer}
+.nb .pv{left:4px}.nb .nx{right:4px}
+</style>
+<div class="nb" aria-live="polite">
+  <button class="pv" aria-label="Previous notice">‹</button>
+  <p id="nbt"><b>Made to order</b> · Titanium anodized in-house in Oxnard, CA · Ships in 15–20 business days</p>
+  <button class="nx" aria-label="Next notice">›</button>
+</div>
+
+<!-- 2 HEADER -->
+<style>
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--ln)}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;height:80px}
+.hl{display:flex;align-items:center;gap:10px}
+.logo{justify-self:center}.logo img{height:60px;width:auto}
+.srch{display:flex;border:2px solid var(--k);height:44px;width:100%;max-width:380px}
+.srch input{flex:1;border:0;padding:0 12px;font:16px "IBM Plex Sans",sans-serif;color:var(--k);background:#fff;width:100%}
+.srch button{width:48px;border:0;background:var(--k);color:#fff;cursor:pointer}
+.ib{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px var(--hd);text-transform:uppercase;letter-spacing:.06em;color:var(--k);min-width:52px;min-height:44px;padding:4px;background:none;border:0;cursor:pointer}
+.ib svg{width:24px;height:24px}
+.ic{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.hl .ham{display:none}
+.msrch{display:none!important}
+nav.mn{background:var(--ch)}
+.mn>ul{list-style:none;margin:0 auto;padding:0 20px;max-width:1240px;display:flex;justify-content:center;gap:clamp(8px,3vw,44px)}
+.mn>ul>li>button{background:none;border:0;color:#fff;font:600 16px var(--hd);letter-spacing:.07em;text-transform:uppercase;padding:0 6px;height:48px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.mn>ul>li>button::after{content:"";width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-3px);opacity:.7}
+.mn>ul>li>button[aria-expanded=true]{box-shadow:inset 0 -4px #fff}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--ln);box-shadow:0 24px 40px rgba(0,0,0,.18);display:none}
+.mega.on{display:block}
+.mg{max-width:1240px;margin:0 auto;padding:26px 20px 30px;display:grid;grid-template-columns:240px minmax(0,1fr) 280px;gap:32px;min-height:330px}
+.rail{list-style:none;margin:0;padding:0;border-right:1px solid var(--ln)}
+.rail button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;font:600 16px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--tx);cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.rail button::after{content:"›";font-size:20px;opacity:.4}
+.rail button[aria-selected=true]{background:var(--k);color:#fff}.rail button[aria-selected=true]::after{opacity:1}
+.pnl h4{font:700 24px var(--hd);text-transform:uppercase;color:var(--k);margin:4px 0 14px}
+.pnl ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.pnl li a{display:block;padding:7px 0;font-size:15px;color:var(--tx);break-inside:avoid;border-bottom:1px solid #f3f3f3}
+.pnl li a:hover{color:var(--k);text-decoration:underline}
+.all{display:inline-block;margin-top:16px;font:600 13px var(--hd);text-transform:uppercase;letter-spacing:.06em;color:var(--k);border-bottom:2px solid var(--k)}
+.ft{background:var(--ch) center/cover;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:end;position:relative;min-height:240px}
+.ft::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85))}
+.ft *{position:relative}.ft b{font:700 22px var(--hd);text-transform:uppercase}.ft span{font-size:13px;opacity:.85}
+.mg.sm{grid-template-columns:minmax(0,1fr) 280px;min-height:0}.mg.sm ul{columns:3}
+@media(max-width:1100px){.mg{grid-template-columns:220px minmax(0,1fr)}.ft{display:none}.mg.sm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){nav.mn{display:none}.hl .ham{display:flex}.hl .srch{display:none}.msrch{display:flex!important;max-width:none;margin:0 0 10px}.hr{height:68px}.logo img{height:50px}}
+@media(max-width:600px){.ic .acct{display:none}.hr{gap:6px;height:60px}.logo img{height:42px}}
+</style>
+<header>
+  <div class="w hr">
+    <div class="hl">
+      <button class="ib ham" id="ham" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <form class="srch" role="search" onsubmit="event.preventDefault()"><input id="q" placeholder="Search bolts, kits, chassis" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+    </div>
+    <a class="logo" href="#" aria-label="Downstar Inc. home"><img src="img/logo.png" alt="Downstar Inc."></a>
+    <div class="ic">
+      <a href="#" class="ib acct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-5h6v5"/></svg>Garage</a>
+      <a href="#" class="ib acct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Account</a>
+      <a href="#" class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Cart (0)</a>
+    </div>
+  </div>
+  <div class="w"><form class="srch msrch" role="search" onsubmit="event.preventDefault()"><input id="q2" placeholder="Search bolts, kits, chassis" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form></div>
+  <nav class="mn" aria-label="Main"><ul id="mnu"></ul></nav>
+  <div id="megas"></div>
+</header>
+
+<!-- MOBILE DRAWER (drill-down) -->
+<style>
+.dr{position:fixed;inset:0;z-index:80;display:none}.dr.on{display:block}
+.dr .sc{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.dr .pn{position:absolute;top:0;bottom:0;left:0;width:min(90vw,400px);background:#fff;display:flex;flex-direction:column}
+.dr .top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:6px 6px;background:var(--k);color:#fff;min-height:56px}
+.dr .top b{font:700 18px var(--hd);text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.dr .top button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer}
+.dr .top .bk{visibility:hidden;font-size:30px}.dr .top .bk.on{visibility:visible}
+.dr .crumb{font:600 12px var(--hd);text-transform:uppercase;letter-spacing:.08em;color:#777;padding:12px 18px 0;min-height:12px}
+.dr .lv{overflow-y:auto;flex:1}
+.dr .lv a,.dr .lv button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0 18px;border:0;border-bottom:1px solid var(--ln);background:#fff;text-align:left;font:600 18px var(--hd);text-transform:uppercase;letter-spacing:.04em;color:var(--k);cursor:pointer}
+.dr .lv button::after{content:"›";font-size:24px;opacity:.5}
+.dr .lv a.it{font:500 16px "IBM Plex Sans",sans-serif;text-transform:none;letter-spacing:0;color:var(--tx);min-height:48px}
+.dr .lv a.sa{font-size:14px;color:var(--k);text-decoration:underline;border-bottom:0}
+.dr .ql{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 18px}
+.dr .ql a{border:1px solid var(--mid)!important;min-height:44px!important;font-size:13px!important;justify-content:center!important}
+.dr .ct{padding:14px 18px;background:var(--soft);font-size:14px}
+</style>
+<div class="dr" id="dr" aria-hidden="true">
+  <div class="sc" data-x></div>
+  <div class="pn" role="dialog" aria-label="Menu">
+    <div class="top"><button class="bk" id="dbk" aria-label="Back">‹</button><b id="dtt">Menu</b><button data-x aria-label="Close menu">×</button></div>
+    <div class="crumb" id="dcr"></div>
+    <div class="lv" id="drm"></div>
+    <div class="ct"><b>Questions? Call or text</b><br>(818) 937-3472 · downstarinc@gmail.com</div>
+  </div>
+</div>
+<!-- 3 HERO -->
+<style>
+.hero{position:relative;background:#000 url(img/hero.jpg) center/cover no-repeat;color:#fff;min-height:min(78vh,620px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.05) 80%)}
+.hero .w{position:relative;width:100%;padding-top:60px;padding-bottom:110px}
+.hero h1{color:#fff;font-size:clamp(40px,6.4vw,76px);text-transform:uppercase;max-width:11.5em}
+.hero p{max-width:34em;font-size:clamp(16px,1.6vw,19px);margin:18px 0 28px;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-size:13px;opacity:.85}
+.trust span::before{content:"★ ";}
+@media(max-width:760px){.hero{min-height:auto;background-position:70% center}.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.9))}.hero .w{padding-top:56px;padding-bottom:120px}.hero .cta .btn{flex:1 1 100%}}
+</style>
+<section class="hero">
+  <div class="w">
+    <h1>Dress-up hardware for builds that get the hood popped</h1>
+    <p>Billet aluminum, chromoly and titanium bolts, washers and complete kits for Honda, BMW, Toyota and more. Hand-finished in Southern California since 2009.</p>
+    <div class="cta"><a class="btn w2" href="#finder">Shop by vehicle</a><a class="btn ow" href="#engines">Shop by engine</a></div>
+    <div class="trust"><span>Anodized in-house in Oxnard, CA</span><span>Since 2009</span><span>Dealers across the US</span></div>
+  </div>
+</section>
+
+<!-- 4 FITMENT FINDER -->
+<style>
+.fd{position:relative;margin-top:-72px;z-index:5}
+.fdc{background:#fff;border:2px solid var(--k);box-shadow:0 18px 40px rgba(0,0,0,.18);padding:22px;display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.fdc h2{font-size:26px}.fdc .sub{font-size:13px;margin-top:4px}
+.fdc label{display:block;font:600 12px var(--hd);text-transform:uppercase;letter-spacing:.08em;color:var(--k);margin-bottom:5px}
+.fdc select{width:100%;height:48px;border:1px solid var(--mid);background:#fff;padding:0 12px;font:16px "IBM Plex Sans",sans-serif;color:var(--k);appearance:none;background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.fdc select:disabled{background-color:var(--soft);color:#999}
+.fdc .btn{height:48px}
+.fr{grid-column:1/-1;font-size:14px;color:var(--k);min-height:0}.fr:empty{display:none}
+.fr b{font-weight:600}
+@media(max-width:1000px){.fdc{grid-template-columns:repeat(3,minmax(0,1fr))}.fdc .hd{grid-column:1/-1}.fdc .btn{grid-column:1/-1}}
+@media(max-width:600px){.fdc{grid-template-columns:minmax(0,1fr);padding:18px}}
+</style>
+<section class="fd" id="finder"><div class="w">
+  <form class="fdc" id="fdf">
+    <div class="hd"><h2>What are you building?</h2><div class="sub">Pick your car or engine and we'll show what fits.</div></div>
+    <div><label for="fmk">Make</label><select id="fmk"><option value="">Select make</option></select></div>
+    <div><label for="fch">Model / chassis</label><select id="fch" disabled><option value="">Select model</option></select></div>
+    <div><label for="fen">Engine (optional)</label><select id="fen" disabled><option value="">Any engine</option></select></div>
+    <button class="btn" type="submit">Show parts</button>
+    <div class="fr" id="fres" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<!-- 5 SHOP BY ENGINE -->
+<style>
+.eng{padding:70px 0 20px}
+.eg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.eg a{background:var(--ch);color:#fff;aspect-ratio:1/1.05;display:flex;flex-direction:column;justify-content:space-between;padding:14px;position:relative;overflow:hidden;transition:background .2s}
+.eg a:hover{background:#000}
+.eg b{font:700 clamp(48px,7vw,86px)/.85 var(--hd);color:#fff}
+.eg span{font:600 13px var(--hd);text-transform:uppercase;letter-spacing:.06em}
+.eg small{font-size:12px;opacity:.7}
+@media(max-width:900px){.eg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.eg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.eg a{aspect-ratio:auto;min-height:96px;padding:10px}.eg small{display:none}.eg span{font-size:11px;white-space:nowrap;letter-spacing:.02em}}
+</style>
+<section class="eng" id="engines"><div class="w">
+  <div class="sh"><h2>Shop by Honda engine</h2><a href="#">All engine kits</a></div>
+  <div class="eg" id="eg"></div>
+</div></section>
+
+<!-- 6 CATEGORIES -->
+<style>
+.cat{padding:60px 0}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cg a{position:relative;background:var(--soft);display:block;overflow:hidden}
+.cg img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}.cg a:hover img{transform:scale(1.04)}
+.cg div{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--ln);border-top:0}
+.cg b{font:700 17px var(--hd);text-transform:uppercase;color:var(--k);letter-spacing:.03em}.cg span{font-size:20px;color:var(--k)}
+@media(max-width:900px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="cat"><div class="w">
+  <div class="sh"><h2>Shop by category</h2><a href="#">All products</a></div>
+  <div class="cg" id="cg"></div>
+</div></section>
+
+<!-- 7 PICK YOUR FINISH -->
+<style>
+.fin{background:var(--ch);color:#fff;padding:64px 0}
+.fin h2{color:#fff}.fin .sh a{color:#fff;border-color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:20px}
+.tabs button{height:44px;padding:0 18px;font:600 14px var(--hd);text-transform:uppercase;letter-spacing:.07em;background:transparent;color:#fff;border:2px solid #fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--k)}
+.swg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.swg figure{margin:0;background:#fff;text-align:center}
+.swg img{width:100%;aspect-ratio:1;object-fit:cover}
+.swg figcaption{font:600 12px var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--k);padding:6px 4px 8px}
+.fin .note{font-size:14px;opacity:.8;margin-top:18px;max-width:60em}
+@media(max-width:900px){.swg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.swg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="fin"><div class="w">
+  <div class="sh"><h2>Pick your finish</h2><a href="#">Full color chart</a></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-m="ti">Titanium · 16</button><button role="tab" aria-selected="false" data-m="al">Aluminum · 12</button></div>
+  <div class="swg" id="swg"></div>
+  <p class="note" id="fnote"></p>
+</div></section>
+
+<!-- 8 NEW DROPS + 9 TOP KITS (carousels) -->
+<style>
+.prail{padding:64px 0 10px}
+.rw{position:relative}
+.trk{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*16px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.trk::-webkit-scrollbar{display:none}
+.pc{scroll-snap-align:start;display:flex;flex-direction:column}
+.pc .im{background:#fff;border:1px solid var(--ln);aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .tg{position:absolute;top:10px;left:10px;background:var(--k);color:#fff;font:600 11px var(--hd);text-transform:uppercase;letter-spacing:.08em;padding:4px 8px}
+.pc h3{font:600 16px/1.3 "IBM Plex Sans",sans-serif;color:var(--k);margin:12px 0 4px}
+.pc .fit{font-size:13px;color:#777}
+.pc .pr{font:700 19px var(--hd);color:var(--k);margin-top:6px}
+.pc .q{margin-top:10px;height:42px;border:2px solid var(--k);background:#fff;font:600 13px var(--hd);text-transform:uppercase;letter-spacing:.07em;color:var(--k);cursor:pointer}
+.pc .q:hover{background:var(--k);color:#fff}
+.nav2{display:flex;gap:8px}.nav2 button{width:44px;height:44px;border:2px solid var(--k);background:#fff;font-size:20px;cursor:pointer;color:var(--k)}
+@media(max-width:900px){.trk{grid-auto-columns:calc((100% - 2*16px)/2.6)}}
+@media(max-width:520px){.trk{grid-auto-columns:72%}}
+</style>
+<section class="prail"><div class="w">
+  <div class="sh"><h2>New drops</h2><div class="nav2"><button aria-label="Previous" data-t="t1" data-d="-1">‹</button><button aria-label="Next" data-t="t1" data-d="1">›</button></div></div>
+  <div class="rw"><div class="trk" id="t1" tabindex="0" aria-label="New products"></div></div>
+</div></section>
+<section class="prail"><div class="w">
+  <div class="sh"><h2>Top kits</h2><div class="nav2"><button aria-label="Previous" data-t="t2" data-d="-1">‹</button><button aria-label="Next" data-t="t2" data-d="1">›</button></div></div>
+  <div class="rw"><div class="trk" id="t2" tabindex="0" aria-label="Top kits"></div></div>
+</div></section>
+
+<!-- 10 SHOP BY CHASSIS -->
+<style>
+.chs{padding:64px 0}
+.chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chb{border:2px solid var(--k);padding:20px}
+.chb h3{font-size:24px;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.chb h3 small{font:500 13px "IBM Plex Sans";color:#777;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{border:1px solid var(--mid);padding:8px 12px;font:600 14px var(--hd);letter-spacing:.04em;color:var(--k);min-height:40px;display:flex;align-items:center}
+.chips a:hover{background:var(--k);color:#fff;border-color:var(--k)}
+@media(max-width:900px){.chg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="chs"><div class="w">
+  <div class="sh"><h2>Shop by chassis</h2><a href="#">All vehicles</a></div>
+  <div class="chg" id="chg"></div>
+</div></section>
+
+<!-- 11 STORY -->
+<style>
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--k);color:#fff}
+.st .ph{background:url(img/wall.jpg) center/cover;min-height:460px}
+.st .tx{padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;justify-content:center}
+.st h2{color:#fff;margin-bottom:18px}.st p{opacity:.88;max-width:34em;margin:0 0 14px}
+.st .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 26px;border-top:1px solid #333;padding-top:18px}
+.st .fx b{display:block;font:700 34px var(--hd);color:#fff}.st .fx span{font-size:13px;opacity:.75}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}.st .ph{min-height:300px}}
+</style>
+<section class="st">
+  <div class="ph" role="img" aria-label="Downstar bolt wall with the 'That's an awful lot for some bolts' tee"></div>
+  <div class="tx">
+    <h2>It started with $1 bolts</h2>
+    <p>In 2009 Frank Garcia was finishing his EG6 build and couldn't find decent replacement hardware for Hondas. He posted a few fresh 10mm bolts on his NWP4LIFE build thread, a forum member asked where to get them, and Frank said: "You can get them from me for $1 each."</p>
+    <p>Today Downstar is a name across the Honda scene and well beyond, with titanium anodized in-house in Oxnard, CA.</p>
+    <div class="fx"><div><b>2009</b><span>Founded</span></div><div><b>Oxnard</b><span>In-house anodizing</span></div><div><b>270+</b><span>Podcast episodes</span></div></div>
+    <div><a class="btn w2" href="#">Read our story</a></div>
+  </div>
+</section>
+
+<!-- 12 COMMUNITY -->
+<style>
+.cm{padding:64px 0}
+.cmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cmg a{border:1px solid var(--ln);display:flex;flex-direction:column}
+.cmg .top{aspect-ratio:16/10;background:var(--ch) center/cover;color:#fff;display:flex;align-items:end;padding:18px;position:relative}
+.cmg .top::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.cmg .top b{position:relative;font:700 28px/1 var(--hd);text-transform:uppercase}
+.cmg .bd{padding:16px 18px 20px}.cmg .bd p{margin:0 0 10px;font-size:15px}.cmg .bd span{font:600 13px var(--hd);text-transform:uppercase;letter-spacing:.06em;color:var(--k);border-bottom:2px solid var(--k)}
+.pod{background:radial-gradient(circle at 75% 35%,#4a5252,#1b1e1e 70%)!important}
+.pod i{position:absolute;right:18px;top:16px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+.map{background:#2B3030!important}
+.map svg{position:absolute;inset:14px 18px 50px;width:calc(100% - 36px);height:calc(100% - 64px);opacity:.5}
+@media(max-width:900px){.cmg{grid-template-columns:minmax(0,1fr)}.cmg a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.cmg .top{aspect-ratio:auto;min-height:170px}}
+@media(max-width:520px){.cmg a{display:flex}}
+</style>
+<section class="cm"><div class="w">
+  <div class="sh"><h2>The Downstar community</h2></div>
+  <div class="cmg">
+    <a href="#"><div class="top pod"><i>▶</i><b>Downtime With Downstar</b></div><div class="bd"><p>Frank's podcast with builders, shops and the culture. Latest: The Rico Rixo Episode #270.</p><span>Watch &amp; listen</span></div></a>
+    <a href="#"><div class="top" style="background-image:url(img/deck.jpg)"><b>Downstar Skate</b></div><div class="bd"><p>Decks, apparel and Baker collabs, plus the shop in Ventura, CA.</p><span>Shop skate</span></div></a>
+    <a href="#"><div class="top map"><svg viewBox="0 0 200 110" fill="none" stroke="#fff" stroke-width="1.2"><path d="M12 30 40 18l40 4 30-6 36 8 28 12 2 18-10 20-22 10-16 18-14-8-30 4-24-10-20 2-18-16-8-22z"/><g fill="#fff" stroke="none"><circle cx="150" cy="62" r="3"/><circle cx="168" cy="40" r="3"/><circle cx="155" cy="82" r="3"/><circle cx="110" cy="60" r="3"/><circle cx="118" cy="84" r="3"/><circle cx="30" cy="34" r="3"/><circle cx="34" cy="62" r="3"/></g></svg><b>Find a dealer</b></div><div class="bd"><p>Shops across the US carry Downstar. Want to stock it? Email downstarinc@gmail.com.</p><span>Dealer locator</span></div></a>
+  </div>
+</div></section>
+
+<!-- 13 REVIEWS (Loox placeholder) -->
+<style>
+.rv{background:var(--soft);padding:56px 0}
+.rvb{border:2px dashed var(--mid);padding:28px;text-align:center;background:#fff}
+.rvb b{display:block;font:700 22px var(--hd);text-transform:uppercase;color:var(--k);margin-bottom:6px}
+.rvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.rvg div{aspect-ratio:1;background:repeating-linear-gradient(45deg,#f1f1f1 0 10px,#e7e7e7 10px 20px)}
+@media(max-width:700px){.rvg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="rv"><div class="w">
+  <div class="sh"><h2>Customer builds &amp; reviews</h2></div>
+  <div class="rvb"><b>Loox photo reviews go here</b>Downstar's existing Loox reviews and customer photos plug into this band. Placeholder only, no reviews shown in the concept.
+    <div class="rvg"><div></div><div></div><div></div><div></div></div></div>
+</div></section>
+
+<!-- 14 HELP STRIP -->
+<style>
+.hp{padding:56px 0}
+.hpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hpg a{border-top:3px solid var(--k);padding:16px 0}
+.hpg b{display:block;font:700 19px var(--hd);text-transform:uppercase;color:var(--k);margin-bottom:6px}.hpg p{margin:0;font-size:14px}
+@media(max-width:900px){.hpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.hpg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hp"><div class="w"><div class="hpg">
+  <a href="#"><b>Will it fit?</b><p>Use the finder or text us your year, model and engine.</p></a>
+  <a href="#"><b>How to measure a bolt</b><p>Size, thread pitch and length, measured from under the head.</p></a>
+  <a href="#"><b>Shipping &amp; returns</b><p>Flat $9 US shipping. International to 12 countries.</p></a>
+  <a href="#"><b>Call or text</b><p>(818) 937-3472<br>downstarinc@gmail.com</p></a>
+</div></div></section>
+
+<!-- 15 FOOTER -->
+<style>
+footer{background:var(--k);color:#bdbdbd;padding:56px 0 28px;font-size:14px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:28px}
+.fg img{height:64px;width:auto;margin-bottom:14px}
+footer h4{font:700 15px var(--hd);text-transform:uppercase;letter-spacing:.07em;color:#fff;margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:4px 0}footer a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.soc a{border:1px solid #444;padding:7px 10px;font:600 12px var(--hd);text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.warn{margin-top:36px;padding-top:18px;border-top:1px solid #222;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8a8a8a}
+.warn b{color:#fff}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="w">
+  <div class="fg">
+    <div><img src="img/logo-w.png" alt="Downstar Inc."><p>Dress-up hardware, apparel and culture since 2009. Titanium anodized in-house in Oxnard, CA.</p>
+      <div class="soc"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a><a href="#">Facebook</a><a href="#">Spotify</a></div></div>
+    <div><h4>Shop</h4><ul><li><a href="#">Shop by vehicle</a></li><li><a href="#">Shop by engine</a></li><li><a href="#">Hardware</a></li><li><a href="#">Apparel &amp; merch</a></li><li><a href="#">New drops</a></li></ul></div>
+    <div><h4>Community</h4><ul><li><a href="#">Podcast</a></li><li><a href="#">Downstar Skate</a></li><li><a href="#">Dealers</a></li><li><a href="#">Our story</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#">Fitment help</a></li><li><a href="#">Color chart</a></li><li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>(818) 937-3472</li><li>downstarinc@gmail.com</li><li>Call or text</li></ul></div>
+  </div>
+  <div class="warn"><span><b>⚠ Warning:</b> This is an adult hardware store. Screwing, nutting and other hardware activities may cause you to blow your whole check.</span><span>© 2026 Downstar Inc. · Concept by MA STUDIOS</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* notice bar */
+const notes=['<b>Made to order</b> · Titanium anodized in-house in Oxnard, CA · Ships in 15–20 business days','<b>⚠ Warning:</b> This is an adult hardware store. You may blow your whole check.','<b>Flat $9 US shipping.</b> International shipping to 12 countries.'];
+let ni=0;const nbt=$('#nbt');
+const shw=d=>{ni=(ni+d+notes.length)%notes.length;nbt.style.opacity=0;setTimeout(()=>{nbt.innerHTML=notes[ni];nbt.style.opacity=1},250)};
+$('.nb .pv').onclick=()=>shw(-1);$('.nb .nx').onclick=()=>shw(1);
+let nt=setInterval(()=>shw(1),6000);
+
+/* MENU DATA — category first: each top item opens a short list of categories, each category opens its own links */
+const ENG=n=>['Complete package kits','Engine dress-up kits','Valve cover hardware','Motor mount hardware','Header hardware','Transmission hardware',"Tuckin' & accessory kits"].slice(0,n);
+const menu=[
+ {t:'Shop by Vehicle',f:['Find your fit','Use the finder: make, chassis, engine.','img/k-complete.jpg'],g:[
+  ['Honda / Acura',['Civic EF (88–91)','Civic EG/EH (92–95)','Civic EK/EM1 (96–00)','Integra DA (90–93)','Integra DC/DB (94–01)','RSX DC5 (02–06)','Prelude BA/BB','Accord CD / CF/CG','S2000 (00–09)','Civic FC/FK (16–21)','Civic FE/FL (22+)','Accord CT/CR / CV']],
+  ['BMW',['E30 · E36 · E46','E9x (E90–E93)','F2x / F3x','F8x M3 / M4','F87 M2 / Comp','G8x M3 / M4','G87 M2','G2x / G26','F9x / G9x','X5 / X6 / X7 / XM']],
+  ['Toyota',['GR86 / FRS','GR Corolla (23+)','Supra A90 / A91']],
+  ['Subaru',['WRX / STI','BRZ']],
+  ['Mitsubishi',['All Mitsubishi']],
+  ['Nissan / Infiniti',['Nissan','Infiniti G37 (V36)','Infiniti Q50 / Q60 (V37)']],
+  ['More makes',['Mazda','Mini','Volkswagen','Chevrolet','Ford','Jeep','Hyundai','Mercedes-Benz','Scion']],
+  ['Powersports',['Honda Ruckus','Honda Grom']]]},
+ {t:'Shop by Engine',f:['K-Series','Complete billet package from $699.99','img/k-mount.jpg'],g:[
+  ['B-Series',ENG(7)],['D-Series',ENG(6)],['H-Series',ENG(6)],['K-Series',ENG(7)],['F-Series',ENG(3)],['J-Series',ENG(3)],['L-Series',['L15 / K20C valve cover hardware']],
+  ['Engine bay extras',['VTEC & solenoid caps','Billet oil caps','Coil-on-plug hardware','Firewall plugs','Intake hardware']]]},
+ {t:'Hardware',f:['Pick your finish','28 titanium and aluminum colors','img/beauty-washer.jpg'],g:[
+  ['Bolts & nuts',['Dress-up bolts','Nuts','Studs','Spike hardware','Restoration bolts','Lug nuts & valve stems']],
+  ['Washers',['Beauty washers','Fender washers','Titanium fender washers']],
+  ['By material',['Aluminum','Titanium','Hybrid titanium','Chromoly 12-point']],
+  ['Suspension & chassis',['Suspension hardware','Lower control arms','Strut brace hardware']],
+  ['Fender & widebody',['Fender flare hardware','Widebody hardware']],
+  ['Interior & steering',['Steering wheel hardware','Steering wheels','Shift knobs','Interior hardware']],
+  ['Plumbing',['Brake lines & fittings','Clutch lines','Fuel lines']],
+  ['OEM & tools',['OEM hardware','Genuine Honda accessories','Billet bolt gauge','Hondabond']]]},
+ {t:'Apparel & Merch',f:['New tees','American Flag Tee, $34.99','img/tee.jpg'],g:[
+  ['Tees',['All tees','Downstar tees','Late Club tees','Downtime With Downstar tees']],
+  ['Hoodies & hats',['Hoodies','Hats','Golf']],
+  ['More apparel',['Socks','Kids & onesies']],
+  ['Stickers & banners',['Stickers & slaps','Banners','Iron-on patches']],
+  ['Accessories',['Keychains','Lanyards','Pins','Lighters','Mouse pads']],
+  ['Downstar Skate',['Decks','Skate tees','Skate hats','Skate hoodies','Baker Skateboards']]]},
+ {t:'Community',f:['Downstar Skate','Decks, tees and Baker collabs','img/deck.jpg'],l:['Downtime With Downstar podcast','Downstar Skate · Ventura shop','Dealer locator','Become a dealer','Our story','Contact']},
+ {t:'Help',f:null,l:['Will it fit my car?','How to measure a bolt','Color chart','Will anodizing fade?','Bolt strength guide','Shipping times','Returns','International orders','Call or text (818) 937-3472']}
+];
+const esc=s=>s.replace(/&/g,'&amp;');
+const lnk=a=>a.map(x=>`<li><a href="#">${esc(x)}</a></li>`).join('');
+const feat=f=>f?`<a class="ft" href="#" style="background-image:url(${f[2]})"><b>${f[0]}</b><span>${f[1]}</span></a>`:'';
+$('#mnu').innerHTML=menu.map((m,i)=>`<li><button aria-expanded="false" aria-controls="mg${i}" data-i="${i}">${esc(m.t)}</button></li>`).join('');
+$('#megas').innerHTML=menu.map((m,i)=>m.g
+ ?`<div class="mega" id="mg${i}"><div class="mg"><ul class="rail" role="tablist">${m.g.map((g,j)=>`<li><button role="tab" aria-selected="${j===0}" data-m="${i}" data-g="${j}">${esc(g[0])}</button></li>`).join('')}</ul><div class="pnl" id="pn${i}"></div>${feat(m.f)}</div></div>`
+ :`<div class="mega" id="mg${i}"><div class="mg sm"><div class="pnl"><h4>${esc(m.t)}</h4><ul>${lnk(m.l)}</ul></div>${feat(m.f)}</div></div>`).join('');
+const showG=(i,j)=>{const g=menu[i].g[j];$('#pn'+i).innerHTML=`<h4>${esc(g[0])}</h4><ul>${lnk(g[1])}</ul><a class="all" href="#">Shop all ${esc(g[0])}</a>`;
+ document.querySelectorAll(`#mg${i} .rail button`).forEach(b=>b.setAttribute('aria-selected',+b.dataset.g===j))};
+menu.forEach((m,i)=>m.g&&showG(i,0));
+document.querySelectorAll('.rail button').forEach(b=>{const go=()=>showG(+b.dataset.m,+b.dataset.g);b.onmouseenter=go;b.onfocus=go;b.onclick=go});
+const btns=[...document.querySelectorAll('#mnu button')];
+const close=()=>{btns.forEach(b=>b.setAttribute('aria-expanded','false'));document.querySelectorAll('.mega').forEach(x=>x.classList.remove('on'))};
+btns.forEach(b=>{
+ const open=()=>{close();b.setAttribute('aria-expanded','true');$('#mg'+b.dataset.i).classList.add('on')};
+ b.onclick=()=>{if(matchMedia('(hover:hover)').matches||b.getAttribute('aria-expanded')!=='true')open();else close()};
+ b.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)open()};
+});
+$('header').onmouseleave=()=>{if(matchMedia('(hover:hover)').matches)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();drw(false)}});
+
+/* mobile drawer: one level at a time */
+const drm=$('#drm'),dbk=$('#dbk'),dtt=$('#dtt'),dcr=$('#dcr');let stack=[];
+const lvl=()=>{const [i,j]=stack;dbk.classList.toggle('on',stack.length>0);
+ if(i===undefined){dtt.textContent='Menu';dcr.textContent='';
+  drm.innerHTML=menu.map((m,k)=>`<button data-i="${k}">${esc(m.t)}</button>`).join('')+`<div class="ql"><a href="#">Color chart</a><a href="#">My garage</a><a href="#">Account</a><a href="#">Dealers</a></div>`;}
+ else if(j===undefined&&menu[i].g){dtt.textContent=menu[i].t;dcr.textContent='Pick a category';
+  drm.innerHTML=menu[i].g.map((g,k)=>`<button data-j="${k}">${esc(g[0])}</button>`).join('');}
+ else{const g=menu[i].g?menu[i].g[j]:[menu[i].t,menu[i].l];dtt.textContent=g[0];dcr.textContent=menu[i].g?menu[i].t:'';
+  drm.innerHTML=g[1].map(x=>`<a class="it" href="#">${esc(x)}</a>`).join('')+(menu[i].g?`<a class="sa" href="#">Shop all ${esc(g[0])}</a>`:'');}
+ drm.scrollTop=0;};
+drm.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i!==undefined){stack=[+b.dataset.i];if(!menu[stack[0]].g)stack.push(0)}else if(b.dataset.j!==undefined)stack=[stack[0],+b.dataset.j];lvl()};
+dbk.onclick=()=>{stack.pop();if(stack.length===1&&!menu[stack[0]].g)stack.pop();lvl()};
+const dr=$('#dr');const drw=o=>{dr.classList.toggle('on',o);dr.setAttribute('aria-hidden',!o);if(o){stack=[];lvl()}};
+$('#ham').onclick=()=>drw(true);dr.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>drw(false));
+/* finder: real collection counts from downstarinc.com */
+const F={
+ 'Honda / Acura':{ch:[['1988–1991 Civic (EF)',51],['1990–1993 Integra (DA)',14],['1992–1995 Civic (EG/EH)',30],['1994–2001 Integra (DC/DB)',8],['1996–2000 Civic (EK/EM1)',37],['1991–2001 Prelude (BA/BB)',6],['1994–2002 Accord (CD/CF/CG)',6],['2000–2009 S2000',5],['2002–2006 RSX (DC5)',6],['2013–2017 Accord (CT/CR)',4],['2016–2021 Civic (FC/FK)',5],['2018+ Accord (CV)',2],['2022+ Civic (FE/FL)',2]],en:[['B-Series',44],['D-Series',45],['F-Series',9],['H-Series',39],['J-Series',11],['K-Series',40],['L-Series',2]]},
+ 'BMW':{ch:[['E30',1],['E36',2],['E46',1],['E90/E91/E92/E93',6],['F22–F36',4],['F80/F82/F83 (M3/M4)',14],['F87 M2 / Comp',12],['G20/G21/G28',4],['G26',4],['G80/G82/G83 (M3/M4)',11],['G87 M2',11],['G90/G99',3],['X5/X6/X7/XM',3]]},
+ 'Toyota':{ch:[['GR86 / FRS',7],['GR Corolla 2023+',2],['Supra A90/A91',3]]},
+ 'Subaru':{ch:[['WRX / STI',12]]},
+ 'Mitsubishi':{ch:[['All models',4]]},
+ 'Nissan / Infiniti':{ch:[['Nissan',3],['G37 (V36)',1],['Q50/Q60 (V37)',2]]}
+};
+const mk=$('#fmk'),ch=$('#fch'),en=$('#fen'),fr=$('#fres');
+mk.innerHTML+=Object.keys(F).map(k=>`<option>${k}</option>`).join('');
+mk.onchange=()=>{const d=F[mk.value];fr.textContent='';
+ ch.disabled=!d;ch.innerHTML='<option value="">Select model</option>'+(d?d.ch.map(c=>`<option value="${c[1]}">${c[0]}</option>`).join(''):'');
+ en.disabled=!(d&&d.en);en.innerHTML='<option value="">Any engine</option>'+(d&&d.en?d.en.map(c=>`<option value="${c[1]}">${c[0]}</option>`).join(''):'');};
+$('#fdf').onsubmit=e=>{e.preventDefault();
+ if(!mk.value){fr.innerHTML='Pick a make to start.';return}
+ const parts=[];let n=0;
+ if(ch.value){parts.push(mk.value+' '+ch.options[ch.selectedIndex].text);n=+ch.value}
+ if(en.value){parts.push(en.options[en.selectedIndex].text);n=Math.max(n,+en.value)}
+ if(!parts.length){fr.innerHTML='Now pick a model or engine.';return}
+ fr.innerHTML=`<b>${n} parts fit</b> ${parts.join(' · ')}. In the live site this opens the filtered collection and saves the car to My Garage.`;};
+
+/* engines */
+const E=[['B','B16 · B18 · B20',44],['D','D15 · D16',45],['F','F20 · F22',9],['H','H22 · H23',39],['J','J30 · J32 · J35',11],['K','K20 · K24',40],['L','L15 · K20C',2]];
+$('#eg').innerHTML=E.map(e=>`<a href="#"><b>${e[0]}</b><div><span>${e[0]}-Series</span><br><small>${e[1]} · ${e[2]} parts</small></div></a>`).join('');
+
+/* categories */
+const C=[['Complete packages','b-complete'],['Engine kits','k-mount'],['Bolts &amp; beauty washers','beauty-washer'],['Fender &amp; widebody','fender-flare'],['Suspension &amp; chassis','strut'],['Interior &amp; steering','wheel'],['Apparel','tee'],['Stickers &amp; accessories','stickers']];
+$('#cg').innerHTML=C.map(c=>`<a href="#"><img src="img/${c[1]}.jpg" alt="" ><div><b>${c[0]}</b><span>→</span></div></a>`).join('');
+
+/* finishes */
+const SW={ti:['Atlantis','Blue Steel','Blurple','Bronze','Burnt Gold','Champagne','Deep Purple','Cotton Candy','Full Burnt','Gold','Half Burnt','Midnight Blue','Purple','Rainbow','Raw','Teal'],al:['Aluminum','Black','Blue','Gold','Green','Gunmetal','Navy Blue','Orange','Pink','Purple','Red','Teal']};
+const NOTE={ti:'Grade 5 titanium, color anodized in-house in Oxnard, CA. Each piece is hand-finished, so tones vary slightly from piece to piece.',al:'Billet aluminum, anodized in Oxnard, CA. Under-hood hardware holds its color longest; strong UV and exhaust heat fade it faster.'};
+const sl=s=>s.toLowerCase().replace(/ /g,'-');
+const drawSw=m=>{$('#swg').innerHTML=SW[m].map(n=>`<figure><img src="img/sw/${m}-${sl(n)}.jpg" alt="" ><figcaption>${n}</figcaption></figure>`).join('');$('#fnote').textContent=NOTE[m]};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));drawSw(b.dataset.m)});
+drawSw('ti');
+
+/* products — real titles and prices from downstarinc.com */
+const card=p=>`<a class="pc" href="#"><div class="im">${p[4]?`<span class="tg">${p[4]}</span>`:''}<img src="img/${p[0]}.jpg" alt="" ></div><h3>${p[1]}</h3><div class="fit">${p[2]}</div><div class="pr">${p[3]}</div><button class="q" type="button">Choose finish</button></a>`;
+const N=[['tee','Black &amp; White American Flag Tee','Apparel','$34.99','New'],['chapo','Titanium "The Chapo" Shift Knob','10 year anniversary','$249.99','New'],['hondabond','Hondabond HT Designer Liquid Gasket','Universal','$22.99','New'],['polo','Downstar Golf Polo','Apparel','$49.99','New'],['hat','Heay In The Street$ Hat','Apparel','$29.99','New'],['fender-washer','Titanium OEM Plus Fender Washer','Universal M6','$7.99','New'],['gr-corolla','Titanium GR Corolla 2023+ Kit','Toyota GR Corolla','$324.99','New'],['gauge','Downstar Billet Bolt Gauge','Tool','$55.00','']];
+const T=[['k-complete','K-Series Complete Billet Package Kit','Honda K20 / K24','$699.99','Best seller'],['b-complete','B-Series Complete Package Kit','Honda B16 / B18 / B20','$699.99','Best seller'],['k-mount','K-Series Mount Billet Hardware Kit','Honda K20 / K24','$249.99',''],['k-valve','K-Series Valve Cover Hardware','Honda K20 / K24','$44.99',''],['h-series','H-Series Engine Billet Hardware Kit','Honda H22 / H23','$249.99',''],['d-valve','D-Series Valve Cover Hardware','Honda D15 / D16','$44.99',''],['m6','Dress Up Bolt M6 (10mm)','Universal','$3.99','']];
+$('#t1').innerHTML=N.map(card).join('');$('#t2').innerHTML=T.map(card).join('');
+document.querySelectorAll('.nav2 button').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.t);t.scrollBy({left:+b.dataset.d*t.clientWidth*.8,behavior:'smooth'})});
+document.querySelectorAll('.trk').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'});if(e.key==='ArrowLeft')t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'})}));
+
+/* chassis */
+const CH=[['BMW','11 chassis',['E36','E46','E9x','F3x','F8x M3/M4','F87 M2','G8x M3/M4','G87 M2','G2x','F9x','X5/X6/X7']],['Toyota &amp; Subaru','4 platforms',['GR86 / FRS','GR Corolla','Supra A90','Subaru WRX/STI']],['Honda / Acura','13 chassis',['EF','EG/EH','EK','DA','DC2','DC5','S2000','BB Prelude','FC/FK','FE/FL']]];
+$('#chg').innerHTML=CH.map(c=>`<div class="chb"><h3>${c[0]}<small>${c[1]}</small></h3><div class="chips">${c[2].map(x=>`<a href="#">${x}</a>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
